@@ -163,7 +163,8 @@ function Doc(source, onEnd) {
   }
 
   async function readCurrent(rewinded) {
-    const texts = await source.getTexts(currentIndex).catch(err => null)
+    let failure
+    const texts = await source.getTexts(currentIndex).catch(err => { failure = err; return null })
     await wait(playbackState, "resumed")
     if (texts) {
       if (texts.length) {
@@ -176,7 +177,8 @@ function Doc(source, onEnd) {
       }
     }
     else {
-      if (!foundText) throw new Error(JSON.stringify({code: "error_no_text"}))
+      //the user sees "no text" either way, but a failed getTexts is a real failure, so the report follows the cause
+      if (!foundText) throw new Error(JSON.stringify({code: "error_no_text"}), {cause: failure})
       if (onEnd) onEnd()
     }
   }
