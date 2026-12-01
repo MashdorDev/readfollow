@@ -9,6 +9,14 @@ Release notes on the About page) lives in `js/whatsnew.js`.
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-01
+
+### Fixed
+- **Opt-in error reports no longer count an empty page as a failure.** "Didn't
+  find any text to read" is a normal answer, not a crash. When that message hides
+  a real failure, such as a page that stopped answering after an update, the
+  report now names that failure.
+
 ## [1.0.7] - 2026-11-13
 
 ### Changed
