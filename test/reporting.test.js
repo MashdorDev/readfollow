@@ -66,6 +66,7 @@ test("something thrown that isn't an Error still gets a usable type", () => {
 })
 
 test("the normal permission flow and cancelling are not failures", () => {
+  assert.equal(describeReportError(fails(JSON.stringify({code: "error_no_text"}))), null)
   assert.equal(describeReportError(fails(JSON.stringify({code: "error_add_permissions", perms: {}}))), null)
   assert.equal(describeReportError(fails("x", "", "CancellationException")), null)
   assert.equal(describeReportError(null), null)

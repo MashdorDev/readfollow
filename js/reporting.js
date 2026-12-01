@@ -6,8 +6,9 @@ const REPORT_ENDPOINT = "https://glitchtip.dorzairi.com/api/11/envelope/?sentry_
 const REPORT_DATA_PERMISSION = "technicalAndInteraction"
 const MAX_REPORTS_PER_PAGE = 5  //a failing voice retried in a loop should not send hundreds
 
-//Asking for a permission, or a page no extension can read, is the normal flow rather than a failure
-const EXPECTED_CODES = ["error_add_permissions", "error_page_unreadable", "error_file_access", "error_upload_pdf", "error_ajax_pdf"]
+//Asking for a permission, a page no extension can read, or one with nothing to read, is the normal flow rather
+//than a failure. The user already sees the message, and without the page address a report can't be acted on.
+const EXPECTED_CODES = ["error_add_permissions", "error_page_unreadable", "error_no_text", "error_file_access", "error_upload_pdf", "error_ajax_pdf"]
 
 const KNOWN_MESSAGES = [
   /^Server returns \d{3}$/,
