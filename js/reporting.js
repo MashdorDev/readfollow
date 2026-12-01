@@ -91,7 +91,8 @@ function describeReportError(err) {
       //not one of ours: falls through and is reported by type and location
     }
   }
-  if (EXPECTED_CODES.includes(code)) return null
+  //an expected code can still wrap a real failure (error_no_text after getTexts threw), which is then what gets reported
+  if (EXPECTED_CODES.includes(code)) return err.cause ? describeReportError(err.cause) : null
 
   const name = typeof err.name == "string" && /^\w+$/.test(err.name) ? err.name : "Error"
   const frames = reportFrames(err.stack)

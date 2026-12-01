@@ -66,10 +66,19 @@ test("something thrown that isn't an Error still gets a usable type", () => {
 })
 
 test("the normal permission flow and cancelling are not failures", () => {
-  assert.equal(describeReportError(fails(JSON.stringify({code: "error_no_text"}))), null)
   assert.equal(describeReportError(fails(JSON.stringify({code: "error_add_permissions", perms: {}}))), null)
   assert.equal(describeReportError(fails("x", "", "CancellationException")), null)
   assert.equal(describeReportError(null), null)
+})
+
+test("a page with nothing to read is not a failure, a getTexts that threw still is", () => {
+  assert.equal(describeReportError(fails(JSON.stringify({code: "error_no_text"}))), null)
+  const cause = fails("Could not establish connection. Receiving end does not exist.", "")
+  const wrapped = new Error(JSON.stringify({code: "error_no_text"}), {cause})
+  assert.deepEqual(describeReportError(wrapped), describeReportError(cause))
+  assert.notEqual(describeReportError(cause), null)
+  const secret = describeReportError(new Error(JSON.stringify({code: "error_no_text"}), {cause: fails(SECRET, "")}))
+  assert.ok(!JSON.stringify(secret).includes("bank.example"))
 })
 
 test("frames drop page scripts and the per-install id, in both browsers' formats", () => {
