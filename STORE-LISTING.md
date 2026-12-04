@@ -169,5 +169,5 @@ Online voices send the text you ask to have read to that voice's service. Voices
 - [x] AMO: submit 1.0.0 as a listed add-on with the source archive and the notes above (CI, 2026-10-10)
 - [x] AMO: fill the product page fields above
 - [x] Add the AMO secrets and `CWS_EXTENSION_ID` to this repository
-- [ ] Add `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET` and `CWS_REFRESH_TOKEN` before the next version
-- [ ] After approval: add the ReadFollow card to Window Fullscreen for YouTube and the store links to the README (`docs/plan.md` step 6)
+- Chrome upload secrets for CI: Plane RF-1
+- After approval, store links in the README and the card in Window Fullscreen: Plane RF-2
