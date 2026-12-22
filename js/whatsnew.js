@@ -7,6 +7,12 @@
 
 var WHATS_NEW_ENTRIES = [
   {
+    version: "1.0.9",
+    highlights: [
+      "Reading a whole web page now highlights each sentence and word as it is spoken, the way selected text already was. Click a word to jump there.",
+    ],
+  },
+  {
     version: "1.0.6",
     highlights: [
       "Piper voices no longer stop partway through a long page. A sentence Piper can't read is skipped instead of ending the reading.",
