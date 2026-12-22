@@ -22,6 +22,7 @@ var readAloudDoc = new function() {
 
 
   function parse() {
+    self.readRange = null
     //find blocks containing text
     var start = new Date();
     var textBlocks = findTextBlocks(50);
@@ -56,6 +57,12 @@ var readAloudDoc = new function() {
       toRead.push(textBlocks[i]);
     }
     $(toRead).addClass("read-aloud");   //for debugging only
+    //from the first block read to the last, for highlighting; text in between that isn't read is skipped when matching
+    if (toRead.length) {
+      self.readRange = document.createRange()
+      self.readRange.setStartBefore(toRead[0])
+      self.readRange.setEndAfter(toRead[toRead.length-1])
+    }
 
     //extract texts
     return toRead.flatMap(getTexts).filter(isNotEmpty);

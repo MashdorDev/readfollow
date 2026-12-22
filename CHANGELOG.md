@@ -9,6 +9,13 @@ Release notes on the About page) lives in `js/whatsnew.js`.
 
 ## [Unreleased]
 
+### Added
+- **The words are highlighted when reading a whole web page.** Until now only a
+  selection was followed on the page. Reading a page now marks the sentence and the
+  word being spoken, scrolls along, and shows the playback bar. Clicking a word
+  jumps reading there; clicking a link in the text still opens it, also while
+  reading a selection.
+
 ## [1.0.8] - 2026-12-01
 
 ### Fixed
