@@ -75,6 +75,8 @@
         .then(function(texts) {
           if (texts && Array.isArray(texts)) {
             if (!quietly) console.log(texts.join("\n\n"));
+            //only the HTML reader has one; a whole page tinted would only be noise
+            if (!quietly && readAloudDoc.readRange) pageHighlighter.start(readAloudDoc.readRange.cloneRange(), {tint: false})
           }
           return texts;
         })

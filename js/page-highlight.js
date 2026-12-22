@@ -1,5 +1,5 @@
 
-//Highlights the text being read directly on the page, for selected-text playback.
+//Highlights the text being read directly on the page, for a selection or a whole web page.
 //The speech engine re-chunks and rewrites the text (word replacements, URLs, punctuation),
 //so chunks are located by matching letters and digits only against the selection's text nodes.
 //With voices that report word events, the current sentence and word are highlighted;
@@ -121,6 +121,8 @@ var pageHighlighter = (function() {
   function onClick(event) {
     if (!session || !session.spans || event.button != 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     if (pageControls.contains(event) || !window.getSelection().isCollapsed) return
+    //links and form controls in the text keep working
+    if (event.target.closest && event.target.closest("a[href], button, input, select, textarea, label, [contenteditable]")) return
     var caret = getCaret(event.clientX, event.clientY)
     if (!caret) return
     var pos = findIndexPosition(session.index, caret.node, caret.offset)
