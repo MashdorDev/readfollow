@@ -122,7 +122,7 @@ var pageHighlighter = (function() {
     if (!session || !session.spans || event.button != 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     if (pageControls.contains(event) || !window.getSelection().isCollapsed) return
     //links and form controls in the text keep working
-    if (event.target.closest && event.target.closest("a[href], button, input, select, textarea, label, [contenteditable]")) return
+    if (event.target.closest && event.target.closest("a, button, input, select, textarea, label, summary, [contenteditable], [onclick], [role=button], [role=link], [role=tab], [role=checkbox]")) return
     var caret = getCaret(event.clientX, event.clientY)
     if (!caret) return
     var pos = findIndexPosition(session.index, caret.node, caret.offset)

@@ -22,6 +22,7 @@ var readAloudDoc = new function() {
 
 
   function parse() {
+    self.readRange = null
     //find blocks containing text
     var start = new Date();
     var textBlocks = findTextBlocks(50);

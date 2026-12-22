@@ -61,6 +61,9 @@
     else return readAloudDoc.getCurrentIndex();
   }
 
+  //the highlighter keeps an entry per letter; past this a long book page would hold hundreds of MB
+  const maxHighlightChars = 300*1000
+
   async function getTexts(index, quietly) {
     if (index < 0) {
       if (index == -100) {
@@ -76,7 +79,7 @@
           if (texts && Array.isArray(texts)) {
             if (!quietly) console.log(texts.join("\n\n"));
             //only the HTML reader has one; a whole page tinted would only be noise
-            if (!quietly && readAloudDoc.readRange) pageHighlighter.start(readAloudDoc.readRange.cloneRange(), {tint: false})
+            if (!quietly && readAloudDoc.readRange && texts.join("").length <= maxHighlightChars) pageHighlighter.start(readAloudDoc.readRange.cloneRange(), {tint: false})
           }
           return texts;
         })
