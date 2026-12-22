@@ -9,6 +9,8 @@ Release notes on the About page) lives in `js/whatsnew.js`.
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-21
+
 ### Added
 - **The words are highlighted when reading a whole web page.** Until now only a
   selection was followed on the page. Reading a page now marks the sentence and the
